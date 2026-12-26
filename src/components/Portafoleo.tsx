@@ -54,7 +54,7 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <div className="bg-white dark:bg-gradient-to-br dark:from-purple-950 dark:via-slate-900 dark:to-purple-950 text-gray-900 dark:text-white transition-colors duration-500">
+    <div className="bg-[var(--color-bg)] text-[var(--color-ink)] transition-colors duration-150">
       <Whasapp />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 

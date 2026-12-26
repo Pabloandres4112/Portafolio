@@ -11,14 +11,14 @@ const Footer: React.FC = () => {
 
   return (
     <motion.footer
-      className="border-t-2 border-gray-200 dark:border-purple-500/30 py-8 px-4 bg-white dark:bg-gradient-to-r dark:from-purple-950 dark:to-slate-900"
+      className="border-t border-[var(--color-border)] py-8 px-4 bg-[var(--color-bg)]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="max-w-6xl mx-auto text-center">
-        <p className="text-gray-700 dark:text-purple-200">
+      <div className="max-w-[1100px] mx-auto text-center">
+        <p className="text-[var(--color-ink-muted)]">
           © {new Date().getFullYear()} Pablo Andrés Perdomo. {t.footer.rights}
         </p>
       </div>

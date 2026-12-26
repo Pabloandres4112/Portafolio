@@ -1,93 +1,87 @@
 // components/About.tsx
 import React from "react";
-import { motion } from "framer-motion";
-import { FaCode } from "react-icons/fa";
+import { motion, useReducedMotion } from "framer-motion";
+import { Code2 } from "lucide-react";
 import { useTheme } from '../../contexts/ThemeContext';
 import { translations } from '../../translations/translations';
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-};
-
-const staggerContainer = {
-  animate: { transition: { staggerChildren: 0.1 } },
-};
 
 const About: React.FC = () => {
   const { language } = useTheme();
   const t = translations[language];
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeInUp = {
+    initial: shouldReduceMotion ? {} : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.2 },
+  };
+
+  const staggerContainer = {
+    animate: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.06 } },
+  };
 
   return (
     <section
       id="about"
-      className="min-h-screen py-20 px-4 flex items-center justify-center bg-transparent"
+      className="py-24 px-4 bg-[var(--color-bg)]"
     >
       <motion.div
-        className="max-w-6xl mx-auto"
+        className="max-w-[1100px] mx-auto"
         initial="initial"
         whileInView="animate"
         viewport={{ once: true }}
         variants={staggerContainer}
       >
-        {/* 🔹 Título principal */}
         <motion.h2
-          className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+          className="text-3xl md:text-4xl font-bold text-center mb-16 text-[var(--color-ink)]"
           variants={fadeInUp}
         >
           {t.about.title}
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* 🔹 Lado visual */}
+        <div className="grid md:grid-cols-2 gap-12 items-start">
           <motion.div variants={fadeInUp}>
-            <div className="relative">
-              <div className="w-full h-96 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-purple-600/20 dark:to-pink-600/20 rounded-2xl flex items-center justify-center shadow-xl border-2 border-gray-200 dark:border-transparent dark:shadow-purple-500/10">
-                <span className="text-8xl">🚀</span>
-              </div>
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center shadow-lg shadow-pink-500/20">
-                <FaCode size={32} className="text-white" />
+            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 h-full min-h-[220px] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-lg border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
+                <Code2 size={28} />
               </div>
             </div>
           </motion.div>
 
-          {/* 🔹 Lado de texto */}
           <motion.div variants={fadeInUp} className="space-y-6">
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <h3 className="text-2xl font-bold text-[var(--color-ink)]">
               {t.about.subtitle}
             </h3>
 
-            <p className="text-gray-800 dark:text-gray-100 text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: t.about.description1 }} />
+            <p className="text-[var(--color-ink-muted)] leading-relaxed" dangerouslySetInnerHTML={{ __html: t.about.description1 }} />
 
-            <p className="text-gray-800 dark:text-gray-100 text-lg leading-relaxed">
+            <p className="text-[var(--color-ink-muted)] leading-relaxed">
               {t.about.description2}
             </p>
 
-            {/* 🔹 Tecnologías */}
             <div className="grid grid-cols-2 gap-4 mt-8">
-              <div className="bg-white dark:bg-purple-900/20 p-4 rounded-lg border-2 border-gray-300 dark:border-purple-500/50 hover:border-blue-500 hover:shadow-lg dark:hover:bg-purple-900/40 transition-all">
-                <h4 className="font-semibold text-blue-600 dark:text-purple-300">{t.about.frontend}</h4>
-                <p className="text-sm text-gray-800 dark:text-gray-200">
+              <div className="bg-[var(--color-surface)] p-4 rounded-lg border border-[var(--color-border)]">
+                <h4 className="font-semibold text-[var(--color-ink)]">{t.about.frontend}</h4>
+                <p className="text-sm text-[var(--color-ink-muted)]">
                   {t.about.frontendTech}
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-purple-900/20 p-4 rounded-lg border-2 border-gray-300 dark:border-purple-500/50 hover:border-purple-500 hover:shadow-lg dark:hover:bg-purple-900/40 transition-all">
-                <h4 className="font-semibold text-purple-600 dark:text-purple-300">{t.about.backend}</h4>
-                <p className="text-sm text-gray-800 dark:text-gray-200">
+              <div className="bg-[var(--color-surface)] p-4 rounded-lg border border-[var(--color-border)]">
+                <h4 className="font-semibold text-[var(--color-ink)]">{t.about.backend}</h4>
+                <p className="text-sm text-[var(--color-ink-muted)]">
                   {t.about.backendTech}
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-purple-900/20 p-4 rounded-lg border-2 border-gray-300 dark:border-purple-500/50 hover:border-pink-500 hover:shadow-lg dark:hover:bg-purple-900/40 transition-all">
-                <h4 className="font-semibold text-pink-600 dark:text-purple-300">{t.about.database}</h4>
-                <p className="text-sm text-gray-800 dark:text-gray-200">{t.about.databaseTech}</p>
+              <div className="bg-[var(--color-surface)] p-4 rounded-lg border border-[var(--color-border)]">
+                <h4 className="font-semibold text-[var(--color-ink)]">{t.about.database}</h4>
+                <p className="text-sm text-[var(--color-ink-muted)]">{t.about.databaseTech}</p>
               </div>
 
-              <div className="bg-white dark:bg-purple-900/20 p-4 rounded-lg border-2 border-gray-300 dark:border-purple-500/50 hover:border-blue-500 hover:shadow-lg dark:hover:bg-purple-900/40 transition-all">
-                <h4 className="font-semibold text-blue-600 dark:text-purple-300">{t.about.tools}</h4>
-                <p className="text-sm text-gray-800 dark:text-gray-200">{t.about.toolsTech}</p>
+              <div className="bg-[var(--color-surface)] p-4 rounded-lg border border-[var(--color-border)]">
+                <h4 className="font-semibold text-[var(--color-ink)]">{t.about.tools}</h4>
+                <p className="text-sm text-[var(--color-ink-muted)]">{t.about.toolsTech}</p>
               </div>
             </div>
           </motion.div>

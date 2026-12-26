@@ -114,12 +114,56 @@ Preguntarme antes de publicar la lista: solo deben quedar las que puedo explicar
 
 ## Fase 3. Diseño
 
-- [ ] Estilo sobrio: fondo claro u oscuro liso, un solo color de acento y mucho espacio. Sin degradados morados.
-- [ ] Tomar como referencia la limpieza visual de Vitrina Digital y CajaSimple.
-- [ ] Las capturas de los productos son lo más visible de la página.
-- [ ] Diseñar primero para celular (360 px) y después para escritorio.
-- [ ] Mantener español/inglés y tema claro/oscuro, si funcionan bien.
-- [ ] Animaciones cortas, que respeten `prefers-reduced-motion`.
+Especificación de diseño (reemplaza cualquier indicación de estilo anterior).
+
+### Colores (como variables CSS, sin colores sueltos en los componentes)
+
+Tema claro:
+- Fondo `#F6F7F4`
+- Superficie `#FFFFFF`
+- Texto `#17211C`
+- Texto secundario `#56635C`
+- Acento `#2F684F`
+- Acento hover `#255440`
+- Bordes `#DFE6E0`
+- Borde de campos de formulario `#7C8A82`
+
+Tema oscuro:
+- Fondo `#111814`
+- Superficie `#18211C`
+- Texto `#EEF2EF`
+- Texto secundario `#A9B5AE`
+- Acento `#7FBF9F`
+- Bordes `#2A362F`
+
+El verde va solo en el botón principal, los enlaces y el estado activo del menú. En tema oscuro, el texto sobre el acento es `#111814`.
+
+### Estilo
+
+- Tipografía: Manrope en toda la página. Títulos 700, texto 400, mínimo 16 px.
+- Título principal: máximo 56 px en escritorio y 36 px en celular.
+- Menú fijo, pequeño y con fondo sólido.
+- Un botón principal verde y uno secundario con borde. Sin degradados.
+- Tarjetas con borde de 1 px, radio de 12 px y sombra mínima o ninguna.
+- Iconos de Lucide. Solo GitHub y LinkedIn usan react-icons.
+- Espacio entre secciones: 96 px en escritorio y 64 px en celular.
+- Ancho máximo del contenido: 1100 px.
+- Transiciones de 150 a 200 ms, solo en hover y al aparecer. Respeta `prefers-reduced-motion`.
+
+### Proyectos
+
+- Vitrina Digital y CajaSimple van grandes, con captura real y enlace.
+- TurnoYa y Audivox van en una lista pequeña, sin imagen.
+- Si falta una captura, deja un espacio marcado y avísame. No usar imágenes de Unsplash ni generadas por IA.
+
+### Evitar
+
+Degradados morados, azules o rosas, efectos de cristal, sombras fuertes, emojis como iconos, estrellas de nivel y etiquetas de más.
+
+- [x] Inicio y Proyectos migrados al nuevo sistema de diseño (rama `rediseno-portafolio`), pendiente de revisión.
+- [ ] Aplicar el mismo sistema a Sobre mí, Tecnologías y Contacto.
+- [ ] Reemplazar los espacios de "Captura pendiente" en Vitrina Digital y CajaSimple con capturas reales.
+- [ ] Diseñar primero para celular (360 px) y después para escritorio — revisar ambos antes de seguir.
 - [ ] En las capturas, usar datos de ejemplo: ningún nombre, teléfono ni código de clientes reales.
 
 ## Fase 4. Limpieza técnica

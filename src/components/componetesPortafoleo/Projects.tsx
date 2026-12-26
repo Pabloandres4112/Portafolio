@@ -1,164 +1,193 @@
 // components/Projects.tsx
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FaGithub } from 'react-icons/fa';
+import { ExternalLink, ImageOff } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { translations } from '../../translations/translations';
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 }
-};
+interface FeaturedProject {
+  id: number;
+  title: string;
+  description: string;
+  tech: string[];
+  demo?: string;
+  github?: string;
+  screenshotPending?: boolean;
+}
 
-const staggerContainer = {
-  animate: { transition: { staggerChildren: 0.15 } }
-};
+interface CompactProject {
+  id: number;
+  title: string;
+  description: string;
+  tech: string[];
+  github: string;
+}
 
-const projects = [
+const featuredProjects: FeaturedProject[] = [
   {
     id: 1,
-    title: 'PollosApp',
-    description: 'Aplicación web y móvil colaborativa para gestión y registro de negocios. Plataforma completa con React frontend, backend escalable, y soporte multiplataforma (iOS/Android).',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=500&fit=crop',
-    tech: ['React', 'JavaScript', 'Kotlin', 'Swift', 'Backend'],
-    github: 'https://github.com/alejandroDpAL/pollosapp',
-    demo: '#'
+    title: 'Vitrina Digital',
+    description: 'Catálogo digital para que pequeños negocios reciban pedidos organizados por WhatsApp: catálogo público por tienda, carrito, planes y panel de administración.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
+    demo: 'https://vitrina-digital-prod.vercel.app/',
+    screenshotPending: true,
   },
   {
     id: 2,
-    title: 'Audivox',
-    description: 'Aplicación de música básica desarrollada con React y TypeScript. Interfaz moderna y responsiva para reproducción de audio con controles intuitivos.',
-    image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&h=500&fit=crop',
-    tech: ['React', 'TypeScript', 'Audio API'],
-    github: 'https://github.com/Pabloandres4112/Audivox',
-    demo: '#'
+    title: 'CajaSimple',
+    description: 'Caja registradora e inventario para Windows que funciona sin internet: ventas, inventario, lector de códigos, cierre de caja, importación desde Excel y copias de seguridad. Valida sus licencias contra Vitrina Digital.',
+    tech: ['React 19', 'TypeScript', 'Tauri 2 (Rust)', 'SQLite'],
+    demo: 'https://vitrina-digital-prod.vercel.app/cajasimple',
+    screenshotPending: true,
   },
+];
+
+const compactProjects: CompactProject[] = [
   {
     id: 3,
-    title: 'TurnoYa - Sistema de Gestión de Turnos',
-    description: 'Solución completa para gestionar colas y turnos en pequeños negocios. App móvil React Native, API REST con NestJS, integración WhatsApp y dashboard en tiempo real.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&h=500&fit=crop',
-    tech: ['React Native', 'NestJS', 'TypeScript', 'WhatsApp API', 'Docker'],
+    title: 'TurnoYa',
+    description: 'Gestión de colas y turnos para pequeños negocios. App móvil, API REST e integración con WhatsApp.',
+    tech: ['React Native', 'NestJS', 'TypeScript', 'Docker'],
     github: 'https://github.com/Pabloandres4112/turnoya-queue-system',
-    demo: '#'
   },
   {
     id: 4,
-    title: 'Create React Pro',
-    description: 'CLI multiplataforma profesional para generar proyectos React con TypeScript, Tailwind CSS y las mejores prácticas de desarrollo moderno.',
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&h=500&fit=crop',
-    tech: ['Node.js', 'TypeScript', 'CLI'],
-    github: 'https://github.com/Pabloandres4112/create-react-pro',
-    demo: '#'
-  }
+    title: 'Audivox',
+    description: 'Aplicación de música básica con interfaz moderna y controles de reproducción intuitivos.',
+    tech: ['React', 'TypeScript', 'Audio API'],
+    github: 'https://github.com/Pabloandres4112/Audivox',
+  },
 ];
 
 const Projects: React.FC = () => {
   const { language } = useTheme();
   const t = translations[language];
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeInUp = {
+    initial: shouldReduceMotion ? {} : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.2 },
+  };
+
+  const staggerContainer = {
+    animate: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.06 } },
+  };
 
   return (
-    <section className="min-h-screen py-20 px-6 bg-white dark:bg-gradient-to-br dark:from-purple-950 dark:via-slate-900 dark:to-purple-950">
+    <section className="py-24 md:py-24 px-4 bg-[var(--color-bg)]">
       <motion.div
-        className="max-w-7xl mx-auto"
+        className="max-w-[1100px] mx-auto"
         initial="initial"
         whileInView="animate"
         viewport={{ once: true }}
         variants={staggerContainer}
       >
-        {/* Título principal */}
         <motion.h2
-          className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+          className="text-3xl md:text-4xl font-bold text-center mb-16 text-[var(--color-ink)]"
           variants={fadeInUp}
         >
           {t.projects.title}
         </motion.h2>
 
-        {/* Contenedor flexible: tarjetas grandes */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {projects.map((project) => (
+        {/* Proyectos principales */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          {featuredProjects.map((project) => (
             <motion.div
               key={project.id}
-              className="relative bg-white dark:bg-gradient-to-b dark:from-purple-900/40 dark:to-slate-800/40 rounded-3xl overflow-hidden shadow-lg border-2 border-gray-200 dark:border-purple-500/30 hover:border-blue-500 dark:hover:border-purple-400 transition-all duration-300 group"
+              className="bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] overflow-hidden"
               variants={fadeInUp}
-              whileHover={{ scale: 1.02, y: -6 }}
             >
-              {/* Imagen */}
-              <div className="relative h-56 overflow-hidden">
-                <motion.img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-              </div>
-
-              {/* Contenido principal */}
-              <div className="p-8 flex flex-col justify-between h-[calc(100%-14rem)]">
-                <div>
-                  <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-purple-100 group-hover:text-blue-600 dark:group-hover:text-purple-300 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-800 dark:text-gray-200 text-base leading-relaxed mb-5">
-                    {project.description}
-                  </p>
+              {project.screenshotPending ? (
+                <div className="h-48 flex flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--color-field-border)] text-[var(--color-ink-muted)] text-sm">
+                  <ImageOff size={24} />
+                  Captura pendiente
                 </div>
+              ) : null}
 
-                {/* Tecnologías */}
-                <div className="flex flex-wrap gap-2 mb-6">
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-2 text-[var(--color-ink)]">
+                  {project.title}
+                </h3>
+                <p className="text-sm leading-relaxed mb-4 text-[var(--color-ink-muted)]">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-5">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-purple-600/40 dark:text-purple-200 text-sm rounded-full font-medium border border-blue-200 dark:border-purple-500/50"
+                      className="px-2.5 py-1 text-xs rounded-md border border-[var(--color-border)] text-[var(--color-ink-muted)]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Botones */}
                 <div className="flex gap-5">
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-blue-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-semibold transition-colors"
-                    whileHover={{ scale: 1.08 }}
-                  >
-                    <FaGithub /> {t.projects.code}
-                  </motion.a>
-                  {project.demo && project.demo !== '#' && (
-                    <motion.a
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors duration-150"
+                    >
+                      <FaGithub /> {t.projects.code}
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-purple-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 font-semibold transition-colors"
-                      whileHover={{ scale: 1.08 }}
+                      className="flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors duration-150"
                     >
-                      <FaExternalLinkAlt /> {t.projects.demo}
-                    </motion.a>
+                      <ExternalLink size={16} /> {t.projects.demo}
+                    </a>
                   )}
                 </div>
               </div>
+            </motion.div>
+          ))}
+        </div>
 
-              {/* Efecto luminoso del borde (suave y limpio) */}
-              <motion.div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background:
-                    'linear-gradient(130deg, rgba(168,85,247,0.15), rgba(236,72,153,0.15))',
-                }}
-                animate={{
-                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-              />
+        {/* Otros proyectos */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          {compactProjects.map((project) => (
+            <motion.div
+              key={project.id}
+              className="bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] p-5"
+              variants={fadeInUp}
+            >
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <h3 className="text-base font-bold text-[var(--color-ink)]">
+                  {project.title}
+                </h3>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.projects.code} ${project.title}`}
+                  className="text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] transition-colors duration-150 shrink-0"
+                >
+                  <FaGithub size={18} />
+                </a>
+              </div>
+              <p className="text-sm leading-relaxed mb-3 text-[var(--color-ink-muted)]">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 text-xs rounded-md border border-[var(--color-border)] text-[var(--color-ink-muted)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>

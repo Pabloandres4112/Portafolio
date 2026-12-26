@@ -24,7 +24,7 @@ export const translations = {
     about: {
       title: 'Sobre Mí',
       subtitle: 'Desarrollador Full Stack en Formación',
-      description1: 'Soy <span class="text-purple-400 font-semibold">Pablo Andrés Perdomo</span>, desarrollador frontend y backend, Tecnólogo en <span class="text-pink-400 font-medium">Análisis y Desarrollo de Software (ADSO)</span> por el SENA y actualmente estudiante de Ingeniería de Sistemas en modalidad virtual. Vivo en Pitalito, Huila, Colombia, y trabajo en remoto. He trabajado en proyectos como sistemas de manejo de usuarios, inventarios y aplicaciones móviles.',
+      description1: 'Soy <span class="text-[var(--color-accent)] font-semibold">Pablo Andrés Perdomo</span>, desarrollador frontend y backend, Tecnólogo en <span class="text-[var(--color-accent)] font-medium">Análisis y Desarrollo de Software (ADSO)</span> por el SENA y actualmente estudiante de Ingeniería de Sistemas en modalidad virtual. Vivo en Pitalito, Huila, Colombia, y trabajo en remoto. He trabajado en proyectos como sistemas de manejo de usuarios, inventarios y aplicaciones móviles.',
       description2: 'Me apasiona crear soluciones funcionales y modernas enfocadas en la experiencia del usuario. Siempre busco aprender nuevas herramientas y metodologías que me permitan seguir creciendo como desarrollador y aportar en proyectos con impacto real.',
       frontend: 'Frontend',
       backend: 'Backend',
@@ -144,7 +144,7 @@ export const translations = {
     about: {
       title: 'About Me',
       subtitle: 'Full Stack Developer in Training',
-      description1: 'I am <span class="text-purple-400 font-semibold">Pablo Andrés Perdomo</span>, a frontend and backend developer, a Technologist in <span class="text-pink-400 font-medium">Software Analysis and Development (ADSO)</span> from SENA and currently a Systems Engineering student in a virtual program. I live in Pitalito, Huila, Colombia, and work remotely. I have worked on projects such as user management systems, inventories and mobile applications.',
+      description1: 'I am <span class="text-[var(--color-accent)] font-semibold">Pablo Andrés Perdomo</span>, a frontend and backend developer, a Technologist in <span class="text-[var(--color-accent)] font-medium">Software Analysis and Development (ADSO)</span> from SENA and currently a Systems Engineering student in a virtual program. I live in Pitalito, Huila, Colombia, and work remotely. I have worked on projects such as user management systems, inventories and mobile applications.',
       description2: 'I am passionate about creating functional and modern solutions focused on user experience. I always seek to learn new tools and methodologies that allow me to continue growing as a developer and contribute to projects with real impact.',
       frontend: 'Frontend',
       backend: 'Backend',
