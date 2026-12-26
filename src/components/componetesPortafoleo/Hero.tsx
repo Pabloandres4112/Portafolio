@@ -1,12 +1,11 @@
 // components/Hero.tsx
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Rocket, Mail, ChevronDown } from "lucide-react";
 import { useTheme } from '../../contexts/ThemeContext';
 import { translations } from '../../translations/translations';
 
 interface HeroProps {
-  onNavigate: (sectionId: "about" | "projects") => void;
+  onNavigate: (sectionId: "about" | "projects" | "contact") => void;
 }
 
 const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
@@ -20,74 +19,66 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     transition: { duration: 0.2 },
   };
 
-  const staggerContainer = {
-    initial: {},
-    animate: {
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.06,
-      },
-    },
-  };
-
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 pt-24 pb-16 bg-[var(--color-bg)]">
-      <motion.div
-        className="text-center max-w-[1100px] mx-auto"
-        variants={staggerContainer}
-        initial="initial"
-        animate="animate"
-      >
-        <motion.h1
-          className="text-[36px] md:text-[56px] font-bold mb-4 text-[var(--color-ink)] leading-tight"
+    <section className="pt-28 pb-12 px-4 bg-[var(--color-bg)]">
+      <div className="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial="initial"
+          animate="animate"
           variants={fadeInUp}
         >
-          {t.hero.title}
-        </motion.h1>
+          <h1 className="text-3xl md:text-[44px] font-bold text-[var(--color-ink)] leading-tight mb-5">
+            {t.hero.headline}
+          </h1>
 
-        <motion.h2
-          className="text-xl md:text-2xl font-semibold text-[var(--color-ink)] mb-6"
-          variants={fadeInUp}
-        >
-          {t.hero.subtitle}
-        </motion.h2>
+          <p className="text-base md:text-lg text-[var(--color-ink-muted)] leading-relaxed mb-8">
+            {t.hero.intro}
+          </p>
 
-        <motion.p
-          className="text-base md:text-lg text-[var(--color-ink-muted)] mb-10 max-w-2xl mx-auto leading-relaxed"
-          variants={fadeInUp}
-        >
-          {t.hero.description}
-        </motion.p>
+          <div className="flex flex-wrap gap-4">
+            <button
+              className="px-6 py-3 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-lg font-semibold text-base text-[var(--color-on-accent)] transition-colors duration-150"
+              onClick={() => onNavigate("projects")}
+            >
+              {t.hero.viewProjects}
+            </button>
+
+            <button
+              className="px-6 py-3 border border-[var(--color-border)] text-[var(--color-ink)] rounded-lg font-semibold text-base hover:border-[var(--color-accent)] transition-colors duration-150"
+              onClick={() => onNavigate("contact")}
+            >
+              {t.hero.contact}
+            </button>
+          </div>
+        </motion.div>
 
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          variants={fadeInUp}
+          className="relative mt-4 md:mt-0"
+          initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, delay: shouldReduceMotion ? 0 : 0.08 }}
         >
-          <motion.button
-            className="px-6 py-3 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-lg font-semibold text-base text-[var(--color-on-accent)] flex items-center gap-2 transition-colors duration-150"
-            onClick={() => onNavigate("projects")}
-          >
-            <Rocket size={18} /> {t.hero.viewProjects}
-          </motion.button>
+          <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-surface)]">
+            <img
+              src="/projects/vitrina-digital.webp"
+              alt="Vitrina Digital"
+              className="w-full h-auto block"
+              width={1440}
+              height={900}
+            />
+          </div>
 
-          <motion.a
-            href="mailto:perdomo4112@gmail.com?subject=Interesado%20en%20tu%20perfil"
-            className="px-6 py-3 border border-[var(--color-border)] text-[var(--color-ink)] rounded-lg font-semibold text-base flex items-center gap-2 hover:border-[var(--color-accent)] transition-colors duration-150"
-          >
-            <Mail size={18} /> {t.hero.contact}
-          </motion.a>
+          <div className="hidden sm:block absolute -bottom-6 -left-6 w-[45%] rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-surface)] shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+            <img
+              src="/projects/cajasimple.webp"
+              alt="CajaSimple"
+              className="w-full h-auto block"
+              width={1600}
+              height={1000}
+            />
+          </div>
         </motion.div>
-
-        <motion.div className="mt-16 flex justify-center" variants={fadeInUp}>
-          <motion.div
-            animate={shouldReduceMotion ? {} : { y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="cursor-pointer text-[var(--color-ink-muted)]"
-            onClick={() => onNavigate("about")}
-          >
-            <ChevronDown size={24} />
-          </motion.div>
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
-import SkillsSection from './componetesPortafoleo/SkillsSectionNew';
-import Whasapp from './componetesPortafoleo/Whasapp';
+import Technologies from './componetesPortafoleo/Technologies';
 import Navbar from './componetesPortafoleo/Navbar';
 import Hero from './componetesPortafoleo/Hero';
 import About from './componetesPortafoleo/About';
@@ -36,6 +35,15 @@ const Portfolio = () => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100;
 
+      // Al llegar al final de la página (incluido el footer, que no tiene ref propio),
+      // forzamos "Contacto" como sección activa.
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
       Object.entries(sectionRefs).forEach(([id, ref]) => {
         if (ref.current) {
           const { offsetTop, offsetHeight } = ref.current;
@@ -55,11 +63,14 @@ const Portfolio = () => {
 
   return (
     <div className="bg-[var(--color-bg)] text-[var(--color-ink)] transition-colors duration-150">
-      <Whasapp />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
       <section ref={sectionRefs.home}>
         <Hero onNavigate={handleNavigate} />
+      </section>
+
+      <section ref={sectionRefs.projects}>
+        <Projects />
       </section>
 
       <section ref={sectionRefs.about}>
@@ -67,11 +78,7 @@ const Portfolio = () => {
       </section>
 
       <section ref={sectionRefs.skills}>
-        <SkillsSection />
-      </section>
-
-      <section ref={sectionRefs.projects}>
-        <Projects />
+        <Technologies />
       </section>
 
       <section ref={sectionRefs.contact}>

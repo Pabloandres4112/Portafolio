@@ -30,16 +30,14 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     // Intentar leer del localStorage primero (tiene prioridad)
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
-      
+
       // Si hay un tema guardado, usar ese (el toggle manual tiene prioridad)
       if (saved === 'dark' || saved === 'light') {
         return saved;
       }
-      
-      // Si no hay guardado, usar prefers-color-scheme SOLO UNA VEZ al inicializar
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return prefersDark ? 'dark' : 'light';
     }
+
+    // Sin preferencia guardada: claro por defecto, sin importar el tema del sistema
     return 'light';
   });
 
@@ -48,11 +46,11 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     return (saved as Language) || 'es';
   });
 
-  // Aplicar tema cuando cambie y guardar en localStorage
+  // Aplicar tema cuando cambie (sin tocar localStorage: eso solo ocurre al pulsar el botón)
   // Esto SOBRESCRIBE completamente el prefers-color-scheme del sistema
   useEffect(() => {
     const root = document.documentElement;
-    
+
     // Aplicar clase dark o light para controlar Tailwind CSS
     if (theme === 'dark') {
       root.classList.add('dark');
@@ -61,9 +59,6 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
       root.classList.remove('dark');
       root.classList.add('light');
     }
-    
-    // Guardar la preferencia en localStorage
-    localStorage.setItem('theme', theme);
   }, [theme]);
 
   // Prevenir que prefers-color-scheme sincronice automáticamente después del primer render
@@ -90,7 +85,12 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   }, [language]);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    setTheme(prev => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      // Solo se guarda la preferencia cuando la persona pulsa el botón
+      localStorage.setItem('theme', next);
+      return next;
+    });
   };
 
   const toggleLanguage = () => {

@@ -26,9 +26,9 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
 
   const navItems: NavItem[] = [
     { id: 'home', label: t.nav.home },
+    { id: 'projects', label: t.nav.projects },
     { id: 'about', label: t.nav.about },
     { id: 'skills', label: t.nav.skills },
-    { id: 'projects', label: t.nav.projects },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -44,7 +44,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
     >
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1100px] mx-auto px-4">
         <div className="flex justify-between items-center h-14">
           <button
             className="text-base font-bold text-[var(--color-ink)] cursor-pointer"

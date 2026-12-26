@@ -3,24 +3,25 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
-import { ExternalLink, ImageOff } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { translations } from '../../translations/translations';
 
 interface FeaturedProject {
   id: number;
-  title: string;
-  description: string;
-  tech: string[];
-  demo?: string;
-  github?: string;
-  screenshotPending?: boolean;
+  name: string;
+  image: string;
+  imageAlt: string;
+  problem: { es: string; en: string };
+  features: { es: string[]; en: string[] };
+  stack: string;
+  demo: string;
+  linkLabel: { es: string; en: string };
 }
 
 interface CompactProject {
   id: number;
   title: string;
-  description: string;
+  description: { es: string; en: string };
   tech: string[];
   github: string;
 }
@@ -28,19 +29,37 @@ interface CompactProject {
 const featuredProjects: FeaturedProject[] = [
   {
     id: 1,
-    title: 'Vitrina Digital',
-    description: 'Catálogo digital para que pequeños negocios reciban pedidos organizados por WhatsApp: catálogo público por tienda, carrito, planes y panel de administración.',
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
+    name: 'Vitrina Digital',
+    image: '/projects/vitrina-digital-closeup.webp',
+    imageAlt: 'Catálogo de ejemplo "Donde Marleny" y pedido recibido por WhatsApp en Vitrina Digital',
+    problem: {
+      es: 'Mostrar precios y tomar pedidos por WhatsApp a mano es lento y se desordena rápido.',
+      en: 'Sharing prices and taking orders by hand over WhatsApp is slow and gets messy fast.',
+    },
+    features: {
+      es: ['Catálogo público por tienda', 'Carrito de pedidos', 'Panel de administración'],
+      en: ['Public catalog per store', 'Order cart', 'Admin dashboard'],
+    },
+    stack: 'Next.js · TypeScript · Supabase · Vercel',
     demo: 'https://vitrina-digital-prod.vercel.app/',
-    screenshotPending: true,
+    linkLabel: { es: 'Ver Vitrina Digital', en: 'View Vitrina Digital' },
   },
   {
     id: 2,
-    title: 'CajaSimple',
-    description: 'Caja registradora e inventario para Windows que funciona sin internet: ventas, inventario, lector de códigos, cierre de caja, importación desde Excel y copias de seguridad. Valida sus licencias contra Vitrina Digital.',
-    tech: ['React 19', 'TypeScript', 'Tauri 2 (Rust)', 'SQLite'],
+    name: 'CajaSimple',
+    image: '/projects/cajasimple.webp',
+    imageAlt: 'Pantalla de venta de CajaSimple',
+    problem: {
+      es: 'Muchos negocios pequeños no tienen internet estable para su punto de venta.',
+      en: "Many small businesses don't have stable internet for their point of sale.",
+    },
+    features: {
+      es: ['Ventas e inventario', 'Cierre de caja', 'Copias de seguridad'],
+      en: ['Sales and inventory', 'Cash register closing', 'Backups'],
+    },
+    stack: 'React 19 · TypeScript · Tauri 2 (Rust) · SQLite',
     demo: 'https://vitrina-digital-prod.vercel.app/cajasimple',
-    screenshotPending: true,
+    linkLabel: { es: 'Ver CajaSimple', en: 'View CajaSimple' },
   },
 ];
 
@@ -48,14 +67,20 @@ const compactProjects: CompactProject[] = [
   {
     id: 3,
     title: 'TurnoYa',
-    description: 'Gestión de colas y turnos para pequeños negocios. App móvil, API REST e integración con WhatsApp.',
+    description: {
+      es: 'Gestión de colas y turnos para pequeños negocios. App móvil, API REST e integración con WhatsApp.',
+      en: 'Queue and appointment management for small businesses. Mobile app, REST API and WhatsApp integration.',
+    },
     tech: ['React Native', 'NestJS', 'TypeScript', 'Docker'],
-    github: 'https://github.com/Pabloandres4112/turnoya-queue-system',
+    github: 'https://github.com/Pabloandres4112/Nexturna',
   },
   {
     id: 4,
     title: 'Audivox',
-    description: 'Aplicación de música básica con interfaz moderna y controles de reproducción intuitivos.',
+    description: {
+      es: 'Aplicación de música en desarrollo.',
+      en: 'Music application in development.',
+    },
     tech: ['React', 'TypeScript', 'Audio API'],
     github: 'https://github.com/Pabloandres4112/Audivox',
   },
@@ -68,130 +93,111 @@ const Projects: React.FC = () => {
 
   const fadeInUp = {
     initial: shouldReduceMotion ? {} : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
     transition: { duration: 0.2 },
   };
 
-  const staggerContainer = {
-    animate: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.06 } },
-  };
-
   return (
-    <section className="py-24 md:py-24 px-4 bg-[var(--color-bg)]">
-      <motion.div
-        className="max-w-[1100px] mx-auto"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        variants={staggerContainer}
-      >
+    <section id="projects" className="py-12 px-4 bg-[var(--color-bg)]">
+      <div className="max-w-[1100px] mx-auto">
         <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-16 text-[var(--color-ink)]"
-          variants={fadeInUp}
+          className="text-2xl md:text-3xl font-bold text-[var(--color-ink)] mb-12"
+          {...fadeInUp}
         >
           {t.projects.title}
         </motion.h2>
 
-        {/* Proyectos principales */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {featuredProjects.map((project) => (
+        <div className="space-y-16">
+          {featuredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
-              className="bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] overflow-hidden"
-              variants={fadeInUp}
+              className={`flex flex-col gap-8 md:gap-10 items-center md:items-start ${
+                idx % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'
+              }`}
+              {...fadeInUp}
             >
-              {project.screenshotPending ? (
-                <div className="h-48 flex flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--color-field-border)] text-[var(--color-ink-muted)] text-sm">
-                  <ImageOff size={24} />
-                  Captura pendiente
-                </div>
-              ) : null}
+              <div className="w-full md:w-[60%]">
+                <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    className="w-full h-auto rounded-xl border border-[var(--color-border)]"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-[var(--color-ink)]">
-                  {project.title}
+              <div className="w-full md:w-[40%]">
+                <h3 className="text-xl font-bold text-[var(--color-ink)] mb-3">
+                  {project.name}
                 </h3>
-                <p className="text-sm leading-relaxed mb-4 text-[var(--color-ink-muted)]">
-                  {project.description}
+
+                <p className="text-sm font-semibold text-[var(--color-ink-muted)] mb-1">
+                  {t.projects.problem}
+                </p>
+                <p className="text-[var(--color-ink-muted)] mb-4 leading-relaxed">
+                  {project.problem[language]}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 text-xs rounded-md border border-[var(--color-border)] text-[var(--color-ink-muted)]"
-                    >
-                      {tech}
-                    </span>
+                <p className="text-sm font-semibold text-[var(--color-ink-muted)] mb-1">
+                  {t.projects.features}
+                </p>
+                <ul className="mb-4 space-y-1">
+                  {project.features[language].map((feature) => (
+                    <li key={feature} className="text-[var(--color-ink-muted)]">
+                      {feature}
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="flex gap-5">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors duration-150"
-                    >
-                      <FaGithub /> {t.projects.code}
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors duration-150"
-                    >
-                      <ExternalLink size={16} /> {t.projects.demo}
-                    </a>
-                  )}
-                </div>
+                <p className="text-sm text-[var(--color-ink-muted)] mb-5">
+                  {project.stack}
+                </p>
+
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors duration-150"
+                >
+                  {project.linkLabel[language]} →
+                </a>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Otros proyectos */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          {compactProjects.map((project) => (
-            <motion.div
-              key={project.id}
-              className="bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] p-5"
-              variants={fadeInUp}
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <h3 className="text-base font-bold text-[var(--color-ink)]">
-                  {project.title}
-                </h3>
+        <div className="mt-16">
+          <div className="divide-y divide-[var(--color-border)] border-t border-b border-[var(--color-border)]">
+            {compactProjects.map((project) => (
+              <motion.div
+                key={project.id}
+                className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 py-4"
+                {...fadeInUp}
+              >
+                <div className="sm:w-40 shrink-0 flex items-center gap-2">
+                  <h3 className="font-semibold text-[var(--color-ink)]">{project.title}</h3>
+                </div>
+                <div className="flex-1">
+                  <p className="text-[var(--color-ink-muted)] mb-1">
+                    {project.description[language]}
+                  </p>
+                  <p className="text-sm text-[var(--color-ink-muted)]">{project.tech.join(' · ')}</p>
+                </div>
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t.projects.code} ${project.title}`}
-                  className="text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] transition-colors duration-150 shrink-0"
+                  className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors duration-150 shrink-0"
                 >
-                  <FaGithub size={18} />
+                  <FaGithub /> {t.projects.code}
                 </a>
-              </div>
-              <p className="text-sm leading-relaxed mb-3 text-[var(--color-ink-muted)]">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 text-xs rounded-md border border-[var(--color-border)] text-[var(--color-ink-muted)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
