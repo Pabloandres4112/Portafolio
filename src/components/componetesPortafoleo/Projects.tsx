@@ -112,7 +112,7 @@ const Projects: React.FC = () => {
           {featuredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
-              className={`flex flex-col gap-8 md:gap-10 items-center md:items-start ${
+              className={`flex flex-col gap-8 md:gap-10 items-center ${
                 idx % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'
               }`}
               {...fadeInUp}
