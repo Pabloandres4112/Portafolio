@@ -19,38 +19,38 @@ const staggerContainer = {
 const projects = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    description: 'Plataforma completa de comercio electrónico con React y Node.js.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=500&fit=crop',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    github: '#',
+    title: 'PollosApp',
+    description: 'Aplicación web y móvil colaborativa para gestión y registro de negocios. Plataforma completa con React frontend, backend escalable, y soporte multiplataforma (iOS/Android).',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=500&fit=crop',
+    tech: ['React', 'JavaScript', 'Kotlin', 'Swift', 'Backend'],
+    github: 'https://github.com/alejandroDpAL/pollosapp',
     demo: '#'
   },
   {
     id: 2,
-    title: 'Task Management App',
-    description: 'Aplicación de gestión de tareas con funcionalidades avanzadas y Firebase.',
-    image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=900&h=500&fit=crop',
-    tech: ['React', 'Firebase', 'Tailwind'],
-    github: '#',
+    title: 'Audivox',
+    description: 'Aplicación de música básica desarrollada con React y TypeScript. Interfaz moderna y responsiva para reproducción de audio con controles intuitivos.',
+    image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&h=500&fit=crop',
+    tech: ['React', 'TypeScript', 'Audio API'],
+    github: 'https://github.com/Pabloandres4112/Audivox',
     demo: '#'
   },
   {
     id: 3,
-    title: 'Weather Dashboard',
-    description: 'Dashboard del clima con visualización de datos en tiempo real y API abierta.',
-    image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900&h=500&fit=crop',
-    tech: ['React', 'API Integration', 'Charts.js'],
-    github: '#',
+    title: 'TurnoYa - Sistema de Gestión de Turnos',
+    description: 'Solución completa para gestionar colas y turnos en pequeños negocios. App móvil React Native, API REST con NestJS, integración WhatsApp y dashboard en tiempo real.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&h=500&fit=crop',
+    tech: ['React Native', 'NestJS', 'TypeScript', 'WhatsApp API', 'Docker'],
+    github: 'https://github.com/Pabloandres4112/turnoya-queue-system',
     demo: '#'
   },
   {
     id: 4,
-    title: 'Weather Dashboard',
-    description: 'Dashboard del clima con visualización de datos en tiempo real y API abierta.',
-    image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900&h=500&fit=crop',
-    tech: ['React', 'API Integration', 'Charts.js'],
-    github: '#',
+    title: 'Create React Pro',
+    description: 'CLI multiplataforma profesional para generar proyectos React con TypeScript, Tailwind CSS y las mejores prácticas de desarrollo moderno.',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&h=500&fit=crop',
+    tech: ['Node.js', 'TypeScript', 'CLI'],
+    github: 'https://github.com/Pabloandres4112/create-react-pro',
     demo: '#'
   }
 ];
@@ -129,15 +129,17 @@ const Projects: React.FC = () => {
                   >
                     <FaGithub /> {t.projects.code}
                   </motion.a>
-                  <motion.a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-purple-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 font-semibold transition-colors"
-                    whileHover={{ scale: 1.08 }}
-                  >
-                    <FaExternalLinkAlt /> {t.projects.demo}
-                  </motion.a>
+                  {project.demo && project.demo !== '#' && (
+                    <motion.a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-purple-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 font-semibold transition-colors"
+                      whileHover={{ scale: 1.08 }}
+                    >
+                      <FaExternalLinkAlt /> {t.projects.demo}
+                    </motion.a>
+                  )}
                 </div>
               </div>
 

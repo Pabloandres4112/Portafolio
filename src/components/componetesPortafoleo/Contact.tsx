@@ -5,7 +5,6 @@ import {
   FaLinkedin,
   FaWhatsappSquare,
   FaGithub,
-  FaTwitter,
 } from 'react-icons/fa';
 import { useForm, ValidationError } from '@formspree/react';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -67,10 +66,10 @@ const Contact: React.FC = () => {
 
               {/* LinkedIn */}
               <ContactCard
-                href="https://linkedin.com/in/alex"
+                href="https://www.linkedin.com/in/pablo-andr%C3%A9s-perdomo-mancera-37b139395/"
                 icon={<FaLinkedin size={20} />}
                 title={t.contact.linkedin}
-                subtitle="linkedin.com/in/alex"
+                subtitle="Pablo Andrés Perdomo"
               />
 
               {/* WhatsApp */}
@@ -85,9 +84,8 @@ const Contact: React.FC = () => {
             {/* Social Media */}
             <div className="flex gap-4 mt-8">
               {[
-                { icon: FaGithub, href: 'https://github.com' },
-                { icon: FaTwitter, href: 'https://twitter.com' },
-                { icon: FaLinkedin, href: 'https://linkedin.com' },
+                { icon: FaGithub, href: 'https://github.com/Pabloandres4112' },
+                { icon: FaLinkedin, href: 'https://www.linkedin.com/in/pablo-andr%C3%A9s-perdomo-mancera-37b139395/' },
               ].map((social, idx) => (
                 <motion.a
                   key={idx}
